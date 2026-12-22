@@ -1,0 +1,326 @@
+---
+/**
+ * /features/ 功能页
+ *
+ * 版式沿用主题现有页面（docs / download / about）的卡片与配色写法，
+ * 截图全部来自 CraftDock v2.0.0 的实机界面（public/brand/screenshots）。
+ */
+import { craftdock } from "../data/craftdock-info";
+import MainGridLayout from "../layouts/MainGridLayout.astro";
+import { url } from "../utils/url-utils";
+import { Icon } from "astro-icon/components";
+
+const downloadHref = url("/download/");
+const docsHref = url("/docs/");
+
+const shots = [
+	{
+		src: url("/brand/screenshots/panel-dark.png"),
+		alt: "CraftDock 网页面板（深色主题）实例列表",
+	},
+	{
+		src: url("/brand/screenshots/panel-light.png"),
+		alt: "CraftDock 网页面板（浅色主题）实例列表",
+	},
+	{
+		src: url("/brand/screenshots/tui.png"),
+		alt: "CraftDock TUI 总览（120 × 36 终端）",
+	},
+	{
+		src: url("/brand/screenshots/panel-console.png"),
+		alt: "CraftDock 实例详情与终端",
+	},
+];
+
+const features = [
+	{
+		icon: "material-symbols:devices-rounded",
+		title: "双端管理",
+		tag: "TUI + WEB",
+		desc: "TUI 与网页面板共用同一个 daemon 内核。实例启停、文件、配置、玩家、计划任务与备份两边实时同步，按 F6 随时切到浏览器。",
+	},
+	{
+		icon: "material-symbols:dns",
+		title: "服务端核心",
+		tag: "8 CORES",
+		desc: "Paper、Purpur、Folia、Fabric、Forge、NeoForge、Quilt 与原版，支持选择构建号；自动预下载并执行安装器。",
+	},
+	{
+		icon: "material-symbols:extension-rounded",
+		title: "游戏资源",
+		tag: "MODS · PLUGINS",
+		desc: "Modrinth、CurseForge、Spigot 三大来源，按平台分类、按下载量排序并支持分页，选中即一键安装。",
+	},
+	{
+		icon: "material-symbols:coffee-rounded",
+		title: "Java 运行时",
+		tag: "TEMURIN JDK",
+		desc: "扫描本机已装 Java，也可从镜像拉取 Temurin JDK；按 Minecraft 版本自动匹配 Java 21 / 17 / 16 / 8。",
+	},
+	{
+		icon: "material-symbols:backup-rounded",
+		title: "备份与恢复",
+		tag: "ZIP · SCHEDULE",
+		desc: "把世界与配置打包成 zip，支持列出、删除与恢复；世界切换与自动备份计划一应俱全。",
+	},
+	{
+		icon: "material-symbols:public",
+		title: "内网穿透",
+		tag: "FRPC BUNDLED",
+		desc: "内置 Sakura、OpenFrp、ChmlFrp 客户端，粘贴令牌即可列出隧道、一键创建隧道并启停 frpc。",
+	},
+	{
+		icon: "material-symbols:folder-rounded",
+		title: "文件管理",
+		tag: "FILES",
+		desc: "浏览实例目录，上传、下载、解压、压缩、删除、分页与搜索；在线编辑配置与脚本，大文件分页加载。",
+	},
+	{
+		icon: "material-symbols:electric-bolt-rounded",
+		title: "单文件分发",
+		tag: "NODE.JS SEA",
+		desc: "打包成一个 exe，不需要安装 Node.js 或常驻 Web 服务；程序本体、frpc、数据库与网页面板资源全部内嵌。",
+	},
+];
+
+const cores = ["Paper", "Purpur", "Folia", "Fabric", "Forge", "NeoForge", "Quilt", "Vanilla"];
+const sources = [
+	{ name: "Modrinth", note: "模组与插件资源，按平台分类浏览" },
+	{ name: "CurseForge", note: "按下载量排序，支持分页" },
+	{ name: "Spigot", note: "插件资源，选中即一键安装" },
+];
+const frpProviders = ["Sakura", "OpenFrp", "ChmlFrp"];
+---
+
+<MainGridLayout
+	title="功能"
+	description={`CraftDock ${craftdock.versionDisplay} 功能一览：双端管理、8 种服务端核心、Modrinth / CurseForge / Spigot 资源安装、Java 运行时、备份恢复、内网穿透、文件管理与单文件分发。`}
+>
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative min-h-32">
+		<div class="card-base z-10 px-6 md:px-9 py-6 relative w-full">
+			<!-- 页面标题 -->
+			<div class="flex flex-col items-start justify-center mb-8">
+				<h1
+					class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
+						before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
+						before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+				>
+					功能
+				</h1>
+				<p class="text-lg text-black/60 dark:text-white/60">
+					一套工作台，覆盖开服全流程。从下载核心到开服后的备份与内网穿透，都在同一个终端窗口里完成。
+				</p>
+				<div class="flex flex-wrap gap-2 mt-4">
+					<span class="btn-regular h-7 text-xs px-2.5 rounded-lg">{craftdock.versionDisplay}</span>
+					<span class="btn-regular h-7 text-xs px-2.5 rounded-lg">Windows Server Core</span>
+					<span class="btn-regular h-7 text-xs px-2.5 rounded-lg">单文件 exe</span>
+					<span class="btn-regular h-7 text-xs px-2.5 rounded-lg">{craftdock.license}</span>
+				</div>
+			</div>
+
+			<!-- 能力总览 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				八项核心能力
+			</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-12">
+				{
+					features.map((item) => (
+						<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+							<div class="flex items-center gap-3 mb-2">
+								<span class="btn-regular rounded-lg h-10 w-10 shrink-0">
+									<Icon name={item.icon} class="text-[1.4rem]" />
+								</span>
+								<div>
+									<div class="font-bold text-black/90 dark:text-white/90">
+										{item.title}
+									</div>
+									<div class="text-xs font-mono text-black/40 dark:text-white/60">
+										{item.tag}
+									</div>
+								</div>
+							</div>
+							<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+								{item.desc}
+							</p>
+						</div>
+					))
+				}
+			</div>
+
+			<!-- 双端管理 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				终端与浏览器，同一份数据
+			</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">TUI（终端界面）</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed mb-2">
+						保持单文件 exe，没有桌面环境的 Server Core 也能直接运行。键盘操作，按
+						<kbd class="kbd">?</kbd> 打开帮助。
+					</p>
+					<p class="text-xs text-black/45 dark:text-white/65">
+						← 打开导航 · Enter 进入 · F6 开关网页面板 · F7 复制地址
+					</p>
+				</div>
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">网页面板</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed mb-2">
+						默认监听 <strong>24444</strong> 端口（可在设置中修改），访问需要 daemon key；面板内可切换深浅主题。
+					</p>
+					<p class="text-xs text-black/45 dark:text-white/65">
+						实例启停、文件、配置、玩家、计划任务、备份、模组、Java 与内网穿透都在面板中同步呈现。
+					</p>
+				</div>
+			</div>
+
+			<!-- 界面截图 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				实机界面
+			</h2>
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+				{
+					shots.map((shot) => (
+						<figure class="card-base !p-0 border border-black/5 dark:border-white/5">
+							<img
+								src={shot.src}
+								alt={shot.alt}
+								class="w-full h-auto"
+								loading="lazy"
+								decoding="async"
+							/>
+							<figcaption class="px-4 py-2 text-xs text-black/45 dark:text-white/65">
+								{shot.alt}
+							</figcaption>
+						</figure>
+					))
+				}
+			</div>
+			<p class="text-sm text-black/45 dark:text-white/65 mb-12">
+				截图来自 CraftDock {craftdock.versionDisplay} 的实机运行画面，未作界面伪造。
+			</p>
+
+			<!-- 核心与资源 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				服务端核心与游戏资源
+			</h2>
+			<div class="card-base !p-5 border border-black/5 dark:border-white/5 mb-4">
+				<div class="font-bold text-black/85 dark:text-white/85 mb-3">
+					8 种核心，支持选择构建号
+				</div>
+				<div class="flex flex-wrap gap-2 mb-4">
+					{cores.map((core) => (
+						<span class="btn-regular h-7 text-xs px-2.5 rounded-lg font-mono">{core}</span>
+					))}
+				</div>
+				<ul class="text-sm text-black/60 dark:text-white/60 space-y-1.5">
+					<li><strong class="text-black/80 dark:text-white/80">Paper 系</strong>：自动预下载官方服务端。</li>
+					<li><strong class="text-black/80 dark:text-white/80">Fabric</strong>：预安装运行库与官方核心。</li>
+					<li><strong class="text-black/80 dark:text-white/80">Forge / NeoForge</strong>：自动执行安装器。</li>
+				</ul>
+			</div>
+			<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-12">
+				{
+					sources.map((source) => (
+						<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+							<div class="font-bold text-black/85 dark:text-white/85 mb-1">{source.name}</div>
+							<div class="text-sm text-black/45 dark:text-white/65">{source.note}</div>
+						</div>
+					))
+				}
+			</div>
+
+			<!-- Java / 备份 / 穿透 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				Java、备份与内网穿透
+			</h2>
+			<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">Java 运行时</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed mb-3">
+						扫描本机已装 Java，也可从镜像拉取 Temurin JDK；安装器与启动命令按 Minecraft 版本自动匹配。
+					</p>
+					<div class="flex flex-wrap gap-2">
+						{["Java 8", "Java 16", "Java 17", "Java 21"].map((j) => (
+							<span class="btn-regular h-6 text-xs px-2 rounded-md font-mono">{j}</span>
+						))}
+					</div>
+				</div>
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">备份与恢复</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+						世界与配置打包成 zip，支持列出、删除与恢复；附带世界切换与自动备份计划。
+					</p>
+				</div>
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">内网穿透</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed mb-3">
+						粘贴令牌即可列出隧道、一键创建隧道并启停 frpc，客户端已内嵌。
+					</p>
+					<div class="flex flex-wrap gap-2">
+						{frpProviders.map((p) => (
+							<span class="btn-regular h-6 text-xs px-2 rounded-md">{p}</span>
+						))}
+					</div>
+				</div>
+			</div>
+
+			<!-- 文件与单文件分发 -->
+			<h2
+				class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4"
+			>
+				文件管理与单文件分发
+			</h2>
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">文件管理</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+						浏览实例目录，上传、下载、解压、压缩、删除、分页与搜索；在线编辑配置与脚本，大文件分页加载。
+					</p>
+				</div>
+				<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+					<div class="font-bold text-black/85 dark:text-white/85 mb-2">单文件分发</div>
+					<p class="text-sm text-black/60 dark:text-white/60 leading-relaxed">
+						用 Node.js SEA 打包成一个 exe，不需要安装 Node.js 或常驻 Web 服务；运行数据在 <code>data\</code>、日志在 <code>logs\</code>，不会被打包进发布产物。
+					</p>
+				</div>
+			</div>
+
+			<!-- 下一步 -->
+			<div class="card-base !p-5 border border-black/5 dark:border-white/5">
+				<p class="font-bold text-black/85 dark:text-white/85 mb-2">下一步</p>
+				<div class="flex flex-wrap gap-3 text-sm">
+					<a class="link text-[var(--primary)]" href={downloadHref}>下载 {craftdock.versionDisplay}</a>
+					<a class="link text-[var(--primary)]" href={docsHref}>阅读文档</a>
+					<a
+						class="link text-[var(--primary)]"
+						href={craftdock.github}
+						target="_blank"
+						rel="noopener noreferrer">GitHub 仓库</a
+					>
+				</div>
+			</div>
+		</div>
+	</div>
+</MainGridLayout>
